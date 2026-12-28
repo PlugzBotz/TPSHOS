@@ -991,7 +991,7 @@ if (activeConfig.potato) {
                         {weight: '100g', price: 700}
                     ]
                 }, */
-                {
+               /*  {
                     id: 'DRY_90_VVS',
                     name: 'DRY 90u VVS 💎', // Différencié
                     farm: '🧬 VVS',
@@ -1005,7 +1005,7 @@ if (activeConfig.potato) {
                          {weight: '10g', price: 80},
                           {weight: '50g', price: 340},
                            {weight: '100g', price: 640}]
-                },
+                }, */
                /*  {
                     id: 'DRY_90_GAZFRUIT',
                     name: 'MILO CHEESE (90u) 🧀', // Nom de la souche utilisé en titre
@@ -1065,7 +1065,7 @@ if (activeConfig.potato) {
                         {weight: '100g', price: 310}
                     ]
                 },
-                {
+               /*  {
                     id: 'Full met',
                     name: 'Full met 🍁',
                     farm: '👨🏻‍🌾 Jack Farme',
@@ -1079,7 +1079,7 @@ if (activeConfig.potato) {
                         {weight: '5g', price: 40}, 
                         {weight: '10g', price: 60}, 
                     ]
-                },
+                }, */
                /*  {
                     id: 'Grappe Fruit 🍇',
                     name: 'Grappe Fruit 🍇',
