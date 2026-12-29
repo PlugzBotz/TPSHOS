@@ -67,13 +67,13 @@ document.addEventListener('DOMContentLoaded', function () {
             categoryImages: { 'HASH': 'CategT72Hash.png', 'WEED': 'CategT72Weed.png', 'AUTRE': 'CategT73Autre.png' }
         },
         '35': { 
-            phone: '', 
-            telegram: 'https://t.me/terpcommande35',     
+            phone: '33773515939', 
+            telegram: 'https://t.me/terphouse35',     
             name: 'TerpsHouse35',
-            logo: 'LogoT35.jpg',
+            logo: 'LogoT35.png',
             bgImage: 'Fondecran2.jpg',
             theme: { main: '#f3cb02bf', shadow: '#f3bb06' },
-            categoryImages: { 'HASH': 'CategT72Hash.png', 'WEED': 'CategT72Weed.png', 'AUTRE': 'CategT73Autre.png' }
+            categoryImages: { 'HASH': 'CategT35Hash.png', 'WEED': 'CategT35Weed.png', 'AUTRE': 'CategT35Autre.png' }
         },
         '75': { 
             phone: '33605824054', 
@@ -1286,16 +1286,100 @@ if (activeConfig.potato) {
             {
                 id: 'HASH', name: '🍫 HASH', type: 'Hash', quality: '🍫 Hashish', image: 'Categ35Hash.png',
                 farms: [
+                     { id: 'STATIC_US', name: 'STATIC US 🇺🇸', products: [
+                     {
+                    id: 'Weeding Cake',
+                    name: 'Weeding Cake ', // Différencié
+                    farm: '🧬 All eye on my ',
+                    strains: [],
+                    description: '',
+                    image: 'ProductWC.jpg',
+                    video: 'VideoWC.mp4',
+                    tarifs: [
+                        { weight: '2,5g', price: 60 }, 
+                        { weight: '5g', price: 110 }, 
+                        { weight: '10g', price: 200 }
+                    ]
+                },      
+                    ]},
+                      { id: 'STATIC35', name: 'STATIC ⚡', products: [
+                         {
+                    id: 'Static PDS',
+                    name: 'Static PDS',
+                    farm: '🧬 PIRATE DEL SUR',
+                    strains: ['Rainbow jucy','jucy orange'],
+                    description: '',
+                    image: 'ProductPDS.jpg',
+                    video: 'VideoPDS.mp4',
+                    tarifs: [
+                        {weight: '1g (Sur Place) ', price: 30}, 
+                        {weight: '2,5g', price: 60}, 
+                        {weight: '5g', price: 100}, 
+                        {weight: '10g', price: 190},
+                        {weight: '50g', price: 550},
+                        {weight: '100g', price: 1000}
+                    ]
+                },
+                        {
+                    id: 'motor jealy',
+                    name: 'motor jealy',
+                    farm: '👨🏻‍🌾 Mozart',
+                    strains: [ ],
+                    description: '',
+                    image: 'ProductMJ.jpg',
+                    video: 'VideoMJ.mp4',
+                    tarifs: [
+                        {weight: '1g (Sur Place) ', price: 20}, 
+                        {weight: '5g', price: 90}, 
+                        {weight: '10g', price: 170},
+                        {weight: '25g', price: 270}, 
+                        {weight: '50g', price: 500}, 
+                        {weight: '100g', price: 950}, 
+                    ]
+                },      
+                     ]},
                    /*  { id: 'STATIC_US', name: 'STATIC US 🇺🇸', products: [
+                     {
+                    id: 'Weeding Cake',
+                    name: 'Weeding Cake ', // Différencié
+                    farm: '🧬 All eye on my ',
+                    strains: [],
+                    description: '',
+                    image: 'ProductWC.jpg',
+                    video: 'VideoWC.mp4',
+                    tarifs: [
+                        { weight: '2,5g', price: 60 }, 
+                        { weight: '5g', price: 110 }, 
+                        { weight: '10g', price: 200 }
+                    ]
+                },
                         
                     ]},
                     { id: 'FROZEN_US', name: 'FROZEN US 🇺🇸', products: [
                        
                     ]},
+                   */
                     { id: 'FROZEN', name: 'FROZEN ❄️', products: [
+                      {
+                    id: 'icc x runtz, Hash burger',
+                    name: 'icc x runtz, Hash burger', // Différencié
+                    farm: '👨🏻‍🌾 Mozart',
+                    strains: [],
+                    description: '',
+                    image: 'ProductIRH.jpg',
+                    video: 'VideoIRH.mp4',
+                    tarifs: [
+                        {weight: '1,5g (Sur Place)', price: 20}, 
+                        {weight: '5g', price: 70},
+                        {weight: '10g', price: 130},
+                        {weight: '25g', price: 240}, 
+                        {weight: '50g', price: 450}, 
+                        {weight: '100g', price: 860}, 
+                        ]
+                },
                        
-                    ]}, */
-                    { id: 'DRY_120', name: 'DRY 120u 🛖', products: [
+                    ]},
+                    /* { id: 'DRY_120', name: 'DRY 120u 🛖', products: [
                         {
                             id: 'Mintz',
                             name: 'Mintz ⛩', // Nom de la souche utilisé en titre
@@ -1308,14 +1392,14 @@ if (activeConfig.potato) {
                                 {weight: '5g', price: 50},
                              {weight: '10g', price: 90}]
                         },
-                    ]},
+                    ]}, */
                    /*  { id: 'DRY_90', name: 'DRY 90u ⚡️', products: [
                        
                     ]},
                     { id: 'DRY_73', name: 'DRY 73u', products: [
                         
                     ]}, */
-                    { id: 'SEMI_DRY', name: 'SEMI DRY', products: [
+                   /*  { id: 'SEMI_DRY', name: 'SEMI DRY', products: [
                         {
                             id: 'SEMIDRY_JEBLI',
                             name: 'SEMI-DRY JEBLI 🇲🇦', // Différencié
@@ -1338,7 +1422,7 @@ if (activeConfig.potato) {
                             video: 'VideoLA.mp4',
                             tarifs: [{weight: '5g', price: 30}, {weight: '10g', price: 50}, {weight: '25g', price: 110}, {weight: '50g', price: 180}, {weight: '100g', price: 350}]
                         }
-                    ]},
+                    ]}, */
                    /*  { id: 'STATIC', name: 'STATIC ⚡️', products: [
                        
                     ]},
@@ -1350,7 +1434,7 @@ if (activeConfig.potato) {
             {
                 id: 'WEED', name: '🌿 WEED', type: 'Weed', quality: '🌿 Fleurs', image: 'CategT72Weed.png',
                 farms: [
-                    { id: 'CALI_US', name: 'CALI US 🇺🇸', products: [
+                    /* { id: 'CALI_US', name: 'CALI US 🇺🇸', products: [
                         {
                             id: 'CALI_LEMON',
                             name: 'LEMON CHERRY 🍋🍒',
@@ -1367,7 +1451,7 @@ if (activeConfig.potato) {
                                 {weight: '100g', price: 850}
                             ]
                         },
-                    ]}
+                    ]} */
                 ]
             },
             {
