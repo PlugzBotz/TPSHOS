@@ -1464,7 +1464,7 @@ if (activeConfig.potato) {
             }
     ];
 
-    // Catalogue Strong (Arborescence à 2 niveaux - Produits directs)
+      // Catalogue Strong (Arborescence à 2 niveaux - Produits directs)
     const catalogStrong = [
                  { id: 'COCO', name: '❄️ COCO', type: 'Coco', quality: 'Premium', image: 'CategCoco.png', products: [
             {
@@ -1586,6 +1586,7 @@ if (activeConfig.potato) {
             },
         ] }
     ];
+  
 
 // Dictionnaire d'attribution des menus
 const menuRouter = {
@@ -1593,7 +1594,7 @@ const menuRouter = {
     'bxl': catalogBxl,
     '72': catalog72,
     '35': catalog35,
-    'strong72': catalogStrong
+    'strong72': typeof catalogStrong !== 'undefined' ? catalogStrong : []
 };
 
 // Sélection intelligente du catalogue final (Si la ville n'est pas trouvée, on met le 72 par défaut)
@@ -1908,6 +1909,43 @@ const appData = menuRouter[currentFranchise] || catalog72;
         showPage('page-product');
     }
 
+    // Boutique 35 uniquement. Le champ reste en place si les quantités changent.
+    let cartAddress35;
+    if (currentFranchise === '35') {
+        document.querySelector('#page-cart .cart-total').insertAdjacentHTML('afterend', `
+            <div style="margin-top:16px; padding:15px; border-radius:12px; background:var(--secondary-bg-color);">
+                <label for="cart-address-35" style="display:block; margin-bottom:9px; font-weight:700;">
+                    📍 Adresse <span style="color:var(--brand-color); font-size:0.9rem;">(obligatoire)</span>
+                </label>
+                <textarea id="cart-address-35" rows="3" required autocomplete="street-address"
+                    aria-describedby="cart-address-error-35" placeholder="N° et rue, code postal, ville, complément…"
+                    style="display:block; width:100%; box-sizing:border-box; padding:12px; border:1px solid var(--brand-color);
+                           border-radius:10px; background:rgba(0,0,0,0.35); color:var(--text-color); font:inherit;
+                           font-size:16px; resize:vertical; scroll-margin-block:90px;"></textarea>
+                <div id="cart-address-error-35" role="alert" hidden style="margin-top:8px; color:#ff9999;">
+                    Renseigne ton adresse pour valider le panier.
+                </div>
+            </div>
+        `);
+        cartAddress35 = document.getElementById('cart-address-35');
+        cartAddress35.addEventListener('input', () => {
+            if (cartAddress35.value.trim()) {
+                cartAddress35.removeAttribute('aria-invalid');
+                document.getElementById('cart-address-error-35').hidden = true;
+            }
+        });
+    }
+
+    function validateCartAddress() {
+        if (!cartAddress35 || cartAddress35.value.trim()) return true;
+        showPage('page-cart');
+        cartAddress35.setAttribute('aria-invalid', 'true');
+        document.getElementById('cart-address-error-35').hidden = false;
+        cartAddress35.focus();
+        cartAddress35.scrollIntoView({ block: 'center' });
+        return false;
+    }
+
     function renderCart() {
         const container = document.getElementById('cart-items-container');
         if (cart.length === 0) {
@@ -1934,6 +1972,7 @@ const appData = menuRouter[currentFranchise] || catalog72;
     }
 
    function renderConfirmation() {
+        if (!validateCartAddress()) return;
         const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
         const subTotal = cart.reduce((sum, item) => sum + item.totalPrice, 0);
 
@@ -1953,6 +1992,13 @@ const appData = menuRouter[currentFranchise] || catalog72;
             <div class="summary-line total"><span>💰 Total final:</span><span>${subTotal.toFixed(2)}€</span></div>
         `;
        
+        if (cartAddress35) {
+            const addressLine = document.createElement('div');
+            addressLine.style.cssText = 'margin-top:10px; width:100%; white-space:pre-wrap; overflow-wrap:anywhere;';
+            addressLine.textContent = '📍 Adresse : ' + cartAddress35.value.trim();
+            document.getElementById('confirmation-summary').appendChild(addressLine);
+        }
+
         // --- GÉNÉRATION DYNAMIQUE DES BOUTONS DE COMMANDE (24/7) ---
         const checkoutBtnsContainer = document.getElementById('dynamic-checkout-buttons');
         let checkoutHTML = '';
@@ -2263,6 +2309,7 @@ function formatOrderMessage() {
     });
     msg += `*💰 TOTAL: ${total.toFixed(2)}€*\n💳 Paiement: ${paymentMethod}`;
 
+    if (cartAddress35) msg += '\n\n📍 Adresse : ' + cartAddress35.value.trim();
     return encodeURIComponent(msg);
 }
 
@@ -2502,6 +2549,11 @@ if (target.closest('.send-order-btn')) {
     const btn = target.closest('.send-order-btn');
     const platform = btn.dataset.platform;
     let url = btn.dataset.url;
+    if (cartAddress35) {
+        if (!validateCartAddress()) return;
+        // Reprendre les dernières valeurs au clic, y compris le paiement choisi.
+        url = url.split('?')[0] + '?text=' + formatOrderMessage();
+    }
     const isDelivery = btn.dataset.isDelivery === "true"; 
     const isBot = btn.dataset.isBot === "true"; // NOUVEAU DÉTECTEUR POUR LE 72
     const isParis = btn.dataset.isParis === "true"; // DÉTECTEUR POUR LE 75
