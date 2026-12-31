@@ -5,157 +5,137 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TerpsHouse - Hub</title>
     <style>
-        body { 
-            background: #1c1c1d; 
-            color: white; 
-            font-family: 'Copperplate', sans-serif; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
-            min-height: 100vh; 
-            margin: 0 auto; 
-            max-width: 430px; 
-            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('Fondecran.png');
-            background-size: cover;
-            box-shadow: 0 0 30px rgba(183, 19, 255, 0.15);
-            position: relative;
+        :root {
+            color-scheme: dark;
+            --ink: #faf9ff;
+            --lilac: #ceadff;
+            --hairline: 1px solid #ffffff1f;
+            --soft-shadow: inset 0 1px 0 #ffffff08, 0 5px 16px #0003;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #08090d;
         }
-
-        /* --- 1. DESIGN DU LOADER --- */
-        #page-loader {
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: auto;
+            padding: max(26px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+            color: var(--ink);
+            max-width: 448px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                radial-gradient(ellipse 85% 40% at 50% 0%, #9569e239, transparent),
+                linear-gradient(#0b0913cc, #0c0b13e8 58%, #0c0c12ed),
+                url('Fondecran.png') center / cover, #101117;
+            -webkit-font-smoothing: antialiased;
+        }
+        .main-hub-logo, #page-loader img {
+            width: clamp(88px, 13svh, 126px);
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 27%;
+            border: var(--hairline);
+            box-shadow: 0 0 0 5px #ffffff08, 0 10px 32px #0006;
+        }
+        h1 {
+            max-width: 14em;
+            margin: 24px auto 26px;
             text-align: center;
-            background-color: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 9999;
-            transition: opacity 0.5s ease;
+            font-weight: 780;
+            font-size: clamp(21px, 6vw, 26px);
+            line-height: 1.12;
+            letter-spacing: -.038em;
+            text-wrap: balance;
         }
-        #page-loader .loader-box {
-            background: rgba(44, 44, 46, 0.5);
-            padding: 30px;
-            border-radius: 20px;
-            border: 1px solid #b713ff;
-            width: 80%;
-            max-width: 300px;
-            box-shadow: 0 0 25px rgba(183, 19, 255, 0.3);
+        .grid-1, .grid-2 { display: grid; width: 100%; gap: 12px; }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .btn {
+            --tint: #c397ff;
+            display: flex;
+            position: relative;
+            align-items: center;
+            border-radius: 22px;
+            border: var(--hairline);
+            background: #191920;
+            background: radial-gradient(125% 115% at 0% 0%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 78%), #17171ef7;
+            box-shadow: var(--soft-shadow);
+            color: var(--ink);
+            font-weight: 720;
+            letter-spacing: -.02em;
+            text-decoration: none;
+            transition: transform .18s ease, border-color .18s;
         }
-        #page-loader img { 
-            width: 100px; 
-            height: 100px; 
-            border-radius: 20%; 
-            margin-bottom: 20px; 
-            border: 2px solid #b713ff;
-            object-fit: cover;
-        }
-        #page-loader .app-name { font-size: 1.5rem; font-weight: 700; font-family: impact, sans-serif; letter-spacing: 2px; }
-        #page-loader .loading-text { color: #8e8e93; margin-top: 10px; font-size: 0.9rem; font-family: sans-serif; }
-        
-        .progress-container { width: 100%; background-color: #3a3a3c; border-radius: 10px; margin-top: 20px; height: 6px; overflow: hidden; }
-        .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #b713ff, #ff3b30); border-radius: 10px; transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1); box-shadow: 0 0 10px rgba(183, 19, 255, 0.5); }
-
-        /* --- 2. DESIGN DU HUB --- */
-        .main-hub-logo {
-            width: 130px;
-            height: 130px;
-            border-radius: 20%;
-            box-shadow: 0 0 20px rgba(183, 19, 255, 0.5);
-            margin-bottom: 20px;
-            object-fit: cover;
-            border: 2px solid #b713ff;
-        }
-
-        h1 { margin-top: 0; margin-bottom: 40px; font-size: 2rem; letter-spacing: 2px; text-shadow: 0px 0px 10px #b713ff; text-align: center; }
-/* --- NOUVEAU SYSTÈME DE GRILLES DYNAMIQUES --- */
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; width: 90%; }
-        .grid-1 { display: grid; grid-template-columns: 1fr; gap: 15px; width: 90%; margin-top: 5px; }
-
-        .btn { 
-            background: linear-gradient(145deg, #2c2c2e, #3a1c42); 
-            text-decoration: none; 
-            color: white; 
-            border-radius: 15px; 
-            font-weight: bold; 
-            border: 1px solid #b713ff; 
-            box-shadow: 0 4px 15px rgba(183, 19, 255, 0.2); 
-            display: flex; 
-            align-items: center; 
-            transition: transform 0.2s; 
-        }
-        .btn:active { transform: scale(0.95); background: #b713ff; }
-
-        /* Style spécifique pour la grille de 2 (Carrés verticaux) */
         .grid-2 .btn {
             flex-direction: column;
             justify-content: center;
-            padding: 20px 5px;
-            gap: 12px;
-            font-size: 0.85rem;
             text-align: center;
+            font-size: clamp(11.5px, 3.2vw, 14px);
+            padding: clamp(16px, 2.5svh, 25px) 6px 17px;
+            gap: 15px;
         }
-
-        /* Style spécifique pour la grille de 1 (Rectangle horizontal) */
-        .grid-1 .btn {
-            flex-direction: row;
-            justify-content: flex-start;
-            padding: 12px 20px;
-            gap: 20px;
-            font-size: 1.1rem;
-            min-height: 70px;
+        .btn[href$="=72"] { --tint: #66c5ff; }
+        .btn[href$="=75"] { --tint: #a4afff; }
+        .btn[href$="=35"] { --tint: #f2cb64; }
+        .btn::after {
+            content: "";
+            width: 16px;
+            height: 16px;
+            background: var(--tint);
+            opacity: .9;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M6 18 18 6M6 6h12v12'/%3E%3C/svg%3E") center / contain no-repeat;
         }
-
+        .grid-2 .btn::after { position: absolute; top: 13px; right: 13px; }
         .btn-logo {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
+            width: clamp(55px, 8svh, 75px);
+            aspect-ratio: 1;
             object-fit: cover;
-            border: 2px solid #b713ff;
-            flex-shrink: 0;
-            box-shadow: 0 0 8px rgba(183, 19, 255, 0.4);
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #ffffff0f, 0 5px 16px #0004;
+            border: var(--hairline);
         }
-
-        /* --- DESIGN DE LA SÉPARATION --- */
+        .locked-franchise { opacity: .56; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
+        .locked-franchise::after {
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' fill='none' stroke-width='2'%3E%3Crect x='5' y='10' width='14' height='11' rx='3'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+        }
         .section-separator {
+            margin: 28px 0 17px;
+            width: 100%;
             display: flex;
             align-items: center;
+            gap: 12px;
+            color: #cec5dc;
+            letter-spacing: .13em;
+            font-size: 11px;
+            font-weight: 650;
+        }
+        .section-separator::before, .section-separator::after { content: ""; flex: 1; height: 1px; background: #ffffff24; }
+        .grid-1 .btn { --tint: #ff9a94; padding: 14px 18px; gap: 15px; font-size: 15px; }
+        .grid-1 .btn::after { margin-left: auto; }
+        .grid-1 .btn-logo { width: 49px; }
+        .btn:focus-visible { outline: 2px solid var(--tint); outline-offset: 3px; }
+        @media (hover: hover) {
+            .btn:hover { transform: translateY(-2px); border-color: var(--tint); }
+        }
+        .btn:active { transform: scale(.974); border-color: var(--tint); }
+        #page-loader {
+            display: grid;
+            place-items: center;
+            position: fixed;
+            inset: 0;
             text-align: center;
-            margin: 25px 0 10px 0;
-            width: 90%;
-        }        
-        .section-separator::before,
-        .section-separator::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid #b713ff; /* Ligne violette */
-            box-shadow: 0 0 8px rgba(183, 19, 255, 0.5); /* Effet néon */
+            z-index: 9999;
+            background: radial-gradient(ellipse at center, #22182f, #0c0c12 62%);
+            transition: opacity .42s ease;
         }
-        .section-separator::before { margin-right: 15px; }
-        .section-separator::after { margin-left: 15px; }
-        
-        .section-separator span {
-            color: #b713ff;
-            font-size: 0.9rem;
-            font-weight: bold;
-            font-family: 'Copperplate', sans-serif;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(183, 19, 255, 0.6);
-        }
-
-        /* --- CLASSE POUR VERROUILLER UNE FRANCHISE --- */
-.locked-franchise {
-    opacity: 0.5; /* Rend le bouton mi-transparent */
-    filter: grayscale(100%); /* Passe le bouton en noir et blanc */
-    pointer-events: none; /* Désactive totalement le clic */
-    cursor: not-allowed;
-}
+        .loader-box { width: min(76%, 268px); }
+        .app-name { font-size: 20px; letter-spacing: -.02em; font-weight: 750; margin-top: 24px; }
+        .loading-text { margin-top: 8px; color: #bcb8c9; font-size: 14px; }
+        .progress-container { height: 4px; background: #ffffff1a; border-radius: 4px; margin-top: 24px; }
+        .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #9472f7, #dfc5ff); border-radius: inherit; transition: width 1.5s ease; }
+        @media (prefers-reduced-motion: reduce) { .btn, #page-loader, .progress-bar { transition: none; } }
     </style>
 </head>
 <body>

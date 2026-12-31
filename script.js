@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
             telegram: 'https://t.me/terphouse35',     
             name: 'TerpsHouse35',
             logo: 'LogoT35.png',
-            bgImage: 'Fondecran2.jpg',
+            bgImage: 'Fondecran35.jpg',
             theme: { main: '#f3cb02bf', shadow: '#f3bb06' },
             categoryImages: { 'HASH': 'CategT35Hash.png', 'WEED': 'CategT35Weed.png', 'AUTRE': 'CategT35Autre.png' }
         },
@@ -229,7 +229,7 @@ if (activeConfig.potato) {
             setTimeout(() => {
                 loader.style.display = "none";
                 loader.classList.remove('active');
-                document.getElementById('page-home').classList.add('active');
+                if (currentFranchise !== '35') document.getElementById('page-home').classList.add('active');
             }, 500);
         }
     }, 2600);
@@ -462,7 +462,7 @@ if (activeConfig.potato) {
                  {
                     id: 'Weeding Cake',
                     name: 'Weeding Cake ', // Différencié
-                    farm: '🧬 All eye on my ',
+                    farm: '🧬 All eyes on my ',
                     strains: [],
                     description: '',
                     image: 'ProductWC.jpg',
@@ -1290,15 +1290,15 @@ if (activeConfig.potato) {
                      {
                     id: 'Weeding Cake',
                     name: 'Weeding Cake ', // Différencié
-                    farm: '🧬 All eye on my ',
+                    farm: '🧬 All eyes on my ',
                     strains: [],
                     description: '',
                     image: 'ProductWC.jpg',
                     video: 'VideoWC.mp4',
                     tarifs: [
                         { weight: '2,5g', price: 60 }, 
-                        { weight: '5g', price: 110 }, 
-                        { weight: '10g', price: 200 }
+                        { weight: '5g', price: 120 }, 
+                        { weight: '10g', price: 240 }
                     ]
                 },      
                     ]},
@@ -1312,10 +1312,10 @@ if (activeConfig.potato) {
                     image: 'ProductPDS.jpg',
                     video: 'VideoPDS.mp4',
                     tarifs: [
-                        {weight: '1g (Sur Place) ', price: 30}, 
                         {weight: '2,5g', price: 60}, 
                         {weight: '5g', price: 100}, 
                         {weight: '10g', price: 190},
+                        {weight: '25g', price: 300},
                         {weight: '50g', price: 550},
                         {weight: '100g', price: 1000}
                     ]
@@ -1329,12 +1329,12 @@ if (activeConfig.potato) {
                     image: 'ProductMJ.jpg',
                     video: 'VideoMJ.mp4',
                     tarifs: [
-                        {weight: '1g (Sur Place) ', price: 20}, 
-                        {weight: '5g', price: 90}, 
+                        {weight: '2,5g', price: 60}, 
+                        {weight: '5g', price: 100}, 
                         {weight: '10g', price: 170},
-                        {weight: '25g', price: 270}, 
-                        {weight: '50g', price: 500}, 
-                        {weight: '100g', price: 950}, 
+                        {weight: '25g', price: 300}, 
+                        {weight: '50g', price: 530}, 
+                        {weight: '100g', price: 1000}, 
                     ]
                 },      
                      ]},
@@ -1342,7 +1342,7 @@ if (activeConfig.potato) {
                      {
                     id: 'Weeding Cake',
                     name: 'Weeding Cake ', // Différencié
-                    farm: '🧬 All eye on my ',
+                    farm: '🧬 All eyes on my ',
                     strains: [],
                     description: '',
                     image: 'ProductWC.jpg',
@@ -1369,12 +1369,11 @@ if (activeConfig.potato) {
                     image: 'ProductIRH.jpg',
                     video: 'VideoIRH.mp4',
                     tarifs: [
-                        {weight: '1,5g (Sur Place)', price: 20}, 
-                        {weight: '5g', price: 70},
-                        {weight: '10g', price: 130},
-                        {weight: '25g', price: 240}, 
-                        {weight: '50g', price: 450}, 
-                        {weight: '100g', price: 860}, 
+                        {weight: '5g', price: 80},
+                        {weight: '10g', price: 150},
+                        {weight: '25g', price: 260}, 
+                        {weight: '50g', price: 480}, 
+                        {weight: '100g', price: 900}, 
                         ]
                 },
                        
@@ -1586,7 +1585,6 @@ if (activeConfig.potato) {
             },
         ] }
     ];
-  
 
 // Dictionnaire d'attribution des menus
 const menuRouter = {
@@ -1615,7 +1613,8 @@ const appData = menuRouter[currentFranchise] || catalog72;
     let currentCategoryId = null;
     let currentFarmId = null;
     let paymentMethod = 'Espèce';
-    let globalDeliveryMode = 'MeetUp'; // Choix par défaut
+    const isShop35 = currentFranchise === '35';
+    let globalDeliveryMode = isShop35 ? null : 'MeetUp';
 
     // 4. MOTEUR D'AFFICHAGE INTELLIGENT
     const pages = document.querySelectorAll('.page');
@@ -1664,7 +1663,7 @@ const appData = menuRouter[currentFranchise] || catalog72;
             farmFilterWrapper.style.display = 'none';
             
             // --- ROUTAGE INTELLIGENT DE LA GRILLE CATÉGORIES ---
-            if (currentFranchise === 'strong72' || currentFranchise === '72') {
+            if (currentFranchise === 'strong72' || currentFranchise === '72' || isShop35) {
                 productListContainer.style.gridTemplateColumns = 'repeat(2, 1fr)'; // 2 colonnes pour Strong
             } else {
                 productListContainer.style.gridTemplateColumns = 'repeat(1, 1fr)'; // 1 colonne pour le reste
@@ -1911,13 +1910,32 @@ const appData = menuRouter[currentFranchise] || catalog72;
 
     // Boutique 35 uniquement. Le champ reste en place si les quantités changent.
     let cartAddress35;
-    if (currentFranchise === '35') {
+    const gateway = document.getElementById('mode-gateway-modal');
+    const modeLabels35 = { Livraison: '🚀 Livraison', MeetUp: '🤝 Meet-up' };
+    if (isShop35) {
+        const logo = gateway.querySelector('img');
+        logo.src = activeConfig.logo;
+        logo.alt = activeConfig.name;
+        gateway.querySelector('h2').textContent = 'LIVRAISON OU MEET-UP ?';
+        gateway.querySelector('p').textContent = 'Choisis ton mode de retrait. Tu pourras le modifier dans le panier.';
+        gateway.querySelector('[data-mode="MeetUp"]').textContent = modeLabels35.MeetUp;
+        gateway.querySelector('[data-mode="Livraison"]').textContent = modeLabels35.Livraison;
+        gateway.style.overflowY = 'auto';
+        gateway.style.justifyContent = 'safe center';
+        gateway.setAttribute('role', 'dialog');
+        gateway.setAttribute('aria-modal', 'true');
+        gateway.setAttribute('aria-label', 'Choix du mode de retrait');
         document.querySelector('#page-cart .cart-total').insertAdjacentHTML('afterend', `
-            <div style="margin-top:16px; padding:15px; border-radius:12px; background:var(--secondary-bg-color);">
+            <button type="button" id="change-mode-35" class="secondary-action-btn"
+                style="display:flex; align-items:center; justify-content:space-between; margin-top:16px; width:100%;">
+                <strong id="cart-mode-35"></strong>
+                <span style="color:var(--brand-color);">Modifier</span>
+            </button>
+            <div id="address-block-35" hidden style="margin-top:16px; padding:15px; border-radius:12px; background:var(--secondary-bg-color);">
                 <label for="cart-address-35" style="display:block; margin-bottom:9px; font-weight:700;">
                     📍 Adresse <span style="color:var(--brand-color); font-size:0.9rem;">(obligatoire)</span>
                 </label>
-                <textarea id="cart-address-35" rows="3" required autocomplete="street-address"
+                <textarea id="cart-address-35" rows="3" disabled autocomplete="street-address"
                     aria-describedby="cart-address-error-35" placeholder="N° et rue, code postal, ville, complément…"
                     style="display:block; width:100%; box-sizing:border-box; padding:12px; border:1px solid var(--brand-color);
                            border-radius:10px; background:rgba(0,0,0,0.35); color:var(--text-color); font:inherit;
@@ -1936,8 +1954,45 @@ const appData = menuRouter[currentFranchise] || catalog72;
         });
     }
 
+    function openGateway35() {
+        document.querySelector('.bottom-nav').inert = true;
+        document.getElementById('page-cart').inert = true;
+        gateway.style.display = 'flex';
+        gateway.querySelector('.gateway-btn').focus();
+    }
+
+    function selectMode35(mode) {
+        if (mode !== 'Livraison' && mode !== 'MeetUp') return;
+        const fromCart = globalDeliveryMode !== null;
+        globalDeliveryMode = mode;
+        const delivery = mode === 'Livraison';
+        document.getElementById('cart-mode-35').textContent = modeLabels35[mode];
+        document.getElementById('address-block-35').hidden = !delivery;
+        cartAddress35.disabled = !delivery;
+        cartAddress35.required = delivery;
+        cartAddress35.removeAttribute('aria-invalid');
+        document.getElementById('cart-address-error-35').hidden = true;
+        gateway.style.display = 'none';
+        document.querySelector('.bottom-nav').inert = false;
+        document.getElementById('page-cart').inert = false;
+        showPage(fromCart ? 'page-cart' : 'page-home');
+        if (fromCart) document.getElementById('change-mode-35').focus();
+    }
+
+    function orderDetails35() {
+        const mode = '📦 Mode : ' + modeLabels35[globalDeliveryMode];
+        return globalDeliveryMode === 'Livraison'
+            ? mode + '\n📍 Adresse : ' + cartAddress35.value.trim()
+            : mode;
+    }
+
     function validateCartAddress() {
-        if (!cartAddress35 || cartAddress35.value.trim()) return true;
+        if (!isShop35) return true;
+        if (!globalDeliveryMode) {
+            openGateway35();
+            return false;
+        }
+        if (globalDeliveryMode === 'MeetUp' || cartAddress35.value.trim()) return true;
         showPage('page-cart');
         cartAddress35.setAttribute('aria-invalid', 'true');
         document.getElementById('cart-address-error-35').hidden = false;
@@ -1995,7 +2050,7 @@ const appData = menuRouter[currentFranchise] || catalog72;
         if (cartAddress35) {
             const addressLine = document.createElement('div');
             addressLine.style.cssText = 'margin-top:10px; width:100%; white-space:pre-wrap; overflow-wrap:anywhere;';
-            addressLine.textContent = '📍 Adresse : ' + cartAddress35.value.trim();
+            addressLine.textContent = orderDetails35();
             document.getElementById('confirmation-summary').appendChild(addressLine);
         }
 
@@ -2309,7 +2364,7 @@ function formatOrderMessage() {
     });
     msg += `*💰 TOTAL: ${total.toFixed(2)}€*\n💳 Paiement: ${paymentMethod}`;
 
-    if (cartAddress35) msg += '\n\n📍 Adresse : ' + cartAddress35.value.trim();
+    if (isShop35) msg += '\n\n' + orderDetails35();
     return encodeURIComponent(msg);
 }
 
@@ -2334,7 +2389,15 @@ function formatOrderMessage() {
         const target = e.target;
 
         // Validation du portail d'entrée (Le choix de la méthode)
+        if (isShop35 && target.closest('#change-mode-35')) {
+            openGateway35();
+            return;
+        }
         if (target.closest('.gateway-btn')) {
+            if (isShop35) {
+                selectMode35(target.closest('.gateway-btn').dataset.mode);
+                return;
+            }
             globalDeliveryMode = target.closest('.gateway-btn').dataset.mode;
             document.getElementById('mode-gateway-modal').style.display = 'none';
             showPage('page-home');
@@ -2725,8 +2788,11 @@ function initVideoAutoplayObserver() {
     renderHomePage();
     updateCartCount();
     
-    // --- INTERCEPTEUR 72 (PORTAIL D'ENTRÉE) ---
-    if (currentFranchise === '72') {
+    // Portails d'entrée des boutiques 35 et 72
+    if (isShop35) {
+        if (loader) loader.style.display = 'none';
+        openGateway35();
+    } else if (currentFranchise === '72') {
         const loader = document.getElementById("page-loader");
         if (loader) loader.style.display = "none";
         document.getElementById('mode-gateway-modal').style.display = 'flex';
