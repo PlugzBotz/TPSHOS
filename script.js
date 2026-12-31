@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
             logo: 'LogoT35.png',
             bgImage: 'Fondecran35.jpg',
             theme: { main: '#f3cb02bf', shadow: '#f3bb06' },
-            categoryImages: { 'HASH': 'CategT35Hash.png', 'WEED': 'CategT35Weed.png', 'AUTRE': 'CategT35Autre.png' }
+            categoryImages: { 'HASH': 'CategT35Hash.png', 'WEED': 'CategT35Weed.png', 'AUTRE': 'CategT35Autre.png','FESTIF35': 'CategT35Fes.png' }
         },
         '75': { 
             phone: '33605824054', 
@@ -1284,7 +1284,7 @@ if (activeConfig.potato) {
     // Menu TOURS (35)
     const catalog35 = [
             {
-                id: 'HASH', name: '🍫 HASH', type: 'Hash', quality: '🍫 Hashish', image: 'Categ35Hash.png',
+                id: 'HASH', name: '🍫 HASH', type: 'Hash', quality: '🍫 Hashish', image: '',
                 farms: [
                      { id: 'STATIC_US', name: 'STATIC US 🇺🇸', products: [
                      {
@@ -1431,7 +1431,7 @@ if (activeConfig.potato) {
                 ]
             },
             {
-                id: 'WEED', name: '🌿 WEED', type: 'Weed', quality: '🌿 Fleurs', image: 'CategT72Weed.png',
+                id: 'WEED', name: '🌿 WEED', type: 'Weed', quality: '🌿 Fleurs', image: '',
                 farms: [
                     /* { id: 'CALI_US', name: 'CALI US 🇺🇸', products: [
                         {
@@ -1454,11 +1454,32 @@ if (activeConfig.potato) {
                 ]
             },
             {
-                id: 'AUTRE', name: '🧬 AUTRE', type: 'Autre', quality: '🧬 Divers', image: 'CategT73Autre.png',
+                id: 'AUTRE', name: '🧬 AUTRE', type: 'Autre', quality: '🧬 Divers', image: '',
                 farms: [
                    /*  { id: 'PUFF', name: 'PUFF 💨', products: [
                        
                     ]} */
+                ]
+            },
+            {
+                id: 'FESTIF35', name: 'FESTIF 🥳', type: 'Festif', quality: '🥳 Festif', image: '',
+                farms: [
+                    { id: 'ZIP', name: 'ZIP 💨', products: [
+                        {
+                id: 'Coca écaille',
+                name: 'Coca écaille',
+                farm: 'StrongSelection 🏆',
+                strains: [], // Plus de sélection
+                description: '',
+                image: 'ProductECC.png',
+                video: 'VideoEC.mp4',
+                tarifs: [
+                    {weight: '1g', price: 60},
+                    {weight: '5g', price: 230},
+                    {weight: '10g', price: 430}
+                ]
+            },
+                    ]}
                 ]
             }
     ];
