@@ -462,7 +462,7 @@ if (activeConfig.potato) {
                  {
                     id: 'Weeding Cake',
                     name: 'Weeding Cake ', // Différencié
-                    farm: '🧬 All eyes on my ',
+                    farm: '🧬 All eyes on me',
                     strains: [],
                     description: '',
                     image: 'ProductWC.jpg',
@@ -1290,7 +1290,7 @@ if (activeConfig.potato) {
                      {
                     id: 'Weeding Cake',
                     name: 'Weeding Cake ', // Différencié
-                    farm: '🧬 All eyes on my ',
+                    farm: '🧬 All eyes on me ',
                     strains: [],
                     description: '',
                     image: 'ProductWC.jpg',
@@ -1342,7 +1342,7 @@ if (activeConfig.potato) {
                      {
                     id: 'Weeding Cake',
                     name: 'Weeding Cake ', // Différencié
-                    farm: '🧬 All eyes on my ',
+                    farm: '🧬 All eyes on me ',
                     strains: [],
                     description: '',
                     image: 'ProductWC.jpg',
