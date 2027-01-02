@@ -530,19 +530,36 @@ if (activeConfig.potato) {
                 } */
             ]},
             { id: 'STATIC', name: 'STATIC ⚡️', products: [
-                 {
-                    id: 'Static PDS',
-                    name: 'Static PDS',
+                   {
+                    id: 'jucy orange',
+                    name: 'jucy orange 🍊',
                     farm: '🧬 PIRATE DEL SUR',
-                    strains: ['Rainbow jucy','jucy orange'],
+                    strains: [],
                     description: '',
                     image: 'ProductPDS.jpg',
                     video: 'VideoPDS.mp4',
                     tarifs: [
-                        {weight: '1g (Sur Place) ', price: 30}, 
                         {weight: '2,5g', price: 60}, 
                         {weight: '5g', price: 100}, 
                         {weight: '10g', price: 190},
+                        {weight: '25g', price: 300},
+                        {weight: '50g', price: 550},
+                        {weight: '100g', price: 1000}
+                    ]
+                },
+                         {
+                    id: 'Rainbow jucy',
+                    name: 'Rainbow jucy 🍹',
+                    farm: '🧬 PIRATE DEL SUR',
+                    strains: [],
+                    description: '',
+                    image: 'ProductRDS.png',
+                    video: 'VideoRDS.mp4',
+                    tarifs: [
+                        {weight: '2,5g', price: 60}, 
+                        {weight: '5g', price: 100}, 
+                        {weight: '10g', price: 190},
+                        {weight: '25g', price: 300},
                         {weight: '50g', price: 550},
                         {weight: '100g', price: 1000}
                     ]
@@ -1304,13 +1321,30 @@ if (activeConfig.potato) {
                     ]},
                       { id: 'STATIC35', name: 'STATIC ⚡', products: [
                          {
-                    id: 'Static PDS',
-                    name: 'Static PDS',
+                    id: 'jucy orange',
+                    name: 'jucy orange 🍊',
                     farm: '🧬 PIRATE DEL SUR',
-                    strains: ['Rainbow jucy','jucy orange'],
+                    strains: [],
                     description: '',
                     image: 'ProductPDS.jpg',
                     video: 'VideoPDS.mp4',
+                    tarifs: [
+                        {weight: '2,5g', price: 60}, 
+                        {weight: '5g', price: 100}, 
+                        {weight: '10g', price: 190},
+                        {weight: '25g', price: 300},
+                        {weight: '50g', price: 550},
+                        {weight: '100g', price: 1000}
+                    ]
+                },
+                         {
+                    id: 'Rainbow jucy',
+                    name: 'Rainbow jucy 🍹',
+                    farm: '🧬 PIRATE DEL SUR',
+                    strains: [],
+                    description: '',
+                    image: 'ProductRDS.png',
+                    video: 'VideoRDS.mp4',
                     tarifs: [
                         {weight: '2,5g', price: 60}, 
                         {weight: '5g', price: 100}, 
@@ -1464,7 +1498,7 @@ if (activeConfig.potato) {
             {
                 id: 'FESTIF35', name: 'FESTIF 🥳', type: 'Festif', quality: '🥳 Festif', image: '',
                 farms: [
-                    { id: 'ZIP', name: 'ZIP 💨', products: [
+                    { id: 'COCO', name: 'COCO 💨', products: [
                         {
                 id: 'Coca écaille',
                 name: 'Coca écaille',
@@ -1474,9 +1508,10 @@ if (activeConfig.potato) {
                 image: 'ProductECC.png',
                 video: 'VideoEC.mp4',
                 tarifs: [
-                    {weight: '1g', price: 60},
-                    {weight: '5g', price: 230},
-                    {weight: '10g', price: 430}
+                    {weight: '1g', price: 50},
+                    {weight: '3g', price: 140},
+                    {weight: '5g', price: 210},
+                    {weight: '10g', price: 380}
                 ]
             },
                     ]}
